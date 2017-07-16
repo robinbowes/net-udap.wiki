@@ -13,17 +13,14 @@ You should now be in a shell with command completion, command history, etc.
 
 Type help to see what commands are available:
 
-UDAP> help 
-Type 'help command' for more detailed help on a command.
-  Commands:
-    configure - configure a device
-    discover  - Discover UDAP devices and get their current configuration
-    exit      - Exit configure mode (if configuring a device), otherwise exit application
-    fields    - Display a list of valid device fields
-    help      - prints this screen, or help on 'command'
-    list      - List discovered devices, or a specific information about a device
-    quit      - Exit configure mode (if configuring a device), otherwise exit application
-    reset     - Reset a device
-    save_data - Save data parameters to device(s)
-    save_ip   - Save ip parameters to device(s)
-    set       - Set device parameter(s)
+* configure - configure a device
+*     discover  - Discover UDAP devices and get their current configuration
+*     exit      - Exit configure mode (if configuring a device), otherwise exit application
+*     fields    - Display a list of valid device fields
+*     help      - prints this screen, or help on 'command'
+*     list      - List discovered devices, or a specific information about a device
+*     quit      - Exit configure mode (if configuring a device), otherwise exit application
+*     reset     - Reset a device
+*     save_data - Save data parameters to device(s)
+*     save_ip   - Save ip parameters to device(s)
+*     set       - Set device parameter(s)
