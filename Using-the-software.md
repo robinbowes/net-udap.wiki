@@ -1,61 +1,162 @@
-To run the shell application:
-open a terminal/command window
-change directory to the location where the software has been extracted
-run the shell application:
+# Sample Usage
 
-`scripts/udap_shell.pl`
+This page gives examples of how to use Net-UDAP.
 
-On OSX and on systems with a non-English locale, you will probably have the provide the IP address of the network interface to be used as an additional parameter, ​as explained here, e.g.:
+Generally, you should be able to take one of these commands, change some values to match your own environment (SqueezeCenter address, wireless network details, etc.) and use them to configure your SqueezeBox.
 
-`scripts/udap_shell.pl --local-address 192.168.1.5`
+The examples make the following assumptions:
 
-You should now be in a shell with command completion, command history, etc.
+* your SqueezeBox has been factory reset before beginning
+* you have only one SBR to configure, ie. you will use `conf 1` to select it.
+* my SqueezeCenter instance is on `192.168.1.150`
+* I am in the UK, so I use wireless region id 14
+* my wireless network name (SSID) is `mySSID`
 
-Type **help** to see what commands are available:
+## Configuration Fragments
 
-* configure - configure a device
-* discover  - Discover UDAP devices and get their current configuration
-* exit      - Exit configure mode (if configuring a device), otherwise exit application
-* fields    - Display a list of valid device fields
-* help      - prints this screen, or help on 'command'
-* list      - List discovered devices, or a specific information about a device
-* quit      - Exit configure mode (if configuring a device), otherwise exit application
-* reset     - Reset a device
-* save_data - Save data parameters to device(s)
-* save_ip   - Save ip parameters to device(s)
-* set       - Set device parameter(s)
+### Connect to SqueezeNetwork
+
+```
+set server_address=0.0.0.1
+```
+
+### Wired Network
+
+```
+set interface=1
+```
+
+### Wireless Network
+
+```
+set interface=0
+```
+
+### Static IP
+
+```
+set lan_ip_mode=0
+```
+
+### DHCP
+
+```
+set lan_ip_mode=1
+```
+
+### WEP 64-bit
+
+```
+set wireless_SSID=MySSID wireless_mode=0 wireless_region_id=14 wireless_wep_on=1 wireless_keylen=0 wireless_wep_key_0=1a2b3c4d5e
+```
+
+### WEP 128-bit
+
+```
+set wireless_SSID=MySSID wireless_mode=0 wireless_region_id=14 wireless_wep_on=1 wireless_keylen=1 wireless_wep_key_0=112233445566778899aabbccdd
+```
+
+### WPA 1
+
+```
+set wireless_SSID=MySSID wireless_mode=0 wireless_region_id=14 wireless_wpa_on=1 wireless_wpa_mode=1 wireless_wpa_psk="Top Secret!"
+```
 
 
-Type **fields** to list all device fields along with some documentation of the values they can take.
-UDAP> fields
+### WPA 2, TKIP+AES
 
-             * bridging: Use device as a wireless bridge (not sure about this)
-*              hostname: Device hostname (is this set automatically?)
-*             interface: 0 - wireless, 1 - wired
-*           lan_gateway: IP address of default network gateway, (e.g. 192.168.1.1)
-*           lan_ip_mode: 0 - Use static IP details, 1 - use DHCP to discover IP details
-*   lan_network_address: IP address of device, (e.g. 192.168.1.10)
-*       lan_subnet_mask: Subnet mask of local network, (e.g. 255.255.255.0)
-*           primary_dns: IP address of primary DNS server
-*         secondary_dns: IP address of secondary DNS server
-*        server_address: IP address of currently active server (either Squeezenetwork or local server
-* squeezecenter_address: IP address of local Squeezecenter server
-*    squeezecenter_name: Name of local Squeezecenter server (???)
-*         wireless_SSID: Wireless network name
-*      wireless_channel: Wireless channel (used by AdHoc mode???)
-*       wireless_keylen: Length of wireless key, (0 - 64-bit, 1 - 128-bit)
-*         wireless_mode: 0 - Infrastructure, 1 - Ad Hoc
-*    wireless_region_id: 4 - US, 6 - CA, 7 - AU, 13 - FR, 14 - EU, 16 - JP, 21 - TW, 23 - CH
-*    wireless_wep_key_0: WEP Key 0
-*    wireless_wep_key_1: WEP Key 1
-*    wireless_wep_key_2: WEP Key 2
-*    wireless_wep_key_3: WEP Key 3
-*       wireless_wep_on: 0 - WEP Off, 1 - WEP On
-*   wireless_wpa_cipher: 1 - CCMP, 2 - TKIP
-*       wireless_wpa_on: 0 - WPA Off, 1 - WPA On
-*     wireless_wpa_mode: 1 - WPA, 2 - WPA2
-*      wireless_wpa_psk: WPA Public Shared Key
+```
+set wireless_SSID=MySSID wireless_mode=0 wireless_region_id=14 wireless_wpa_on=1 wireless_wpa_mode=2 wireless_wpa_cipher=3 wireless_wpa_psk="Top Secret!"
+```
 
-To configure a Squeezebox, first make sure it is init mode (front button flashing slowly red)
-Type **discover**, then **configure 1**, set the fields (see example) and then **save_data**.
+## Complete Examples
 
+### Wired, DHCP
+
+```
+discover
+conf 1
+set interface=1 lan_ip_mode=1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wired, static IP
+
+```
+discover
+conf 1
+set interface=1 lan_ip_mode=0 lan_gateway=192.168.3.1 lan_network_address=192.168.3.10 lan_subnet_mask=255.255.255.0 primary_dns=192.168.3.1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wireless, 64-bit WEP, DHCP
+
+```
+discover
+conf 1
+set interface=0 wireless_mode=0 wireless_region_id=14 wireless_SSID=MySSID wireless_wep_on=1 wireless_keylen=0 wireless_wep_key_0=1a2b3c4d5e lan_ip_mode=1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wireless, 64-bit WEP, static IP
+
+```
+discover
+conf 1
+set interface=0 wireless_mode=0 wireless_region_id=14 wireless_SSID=MySSID wireless_wep_on=1 wireless_keylen=0 wireless_wep_key_0=1a2b3c4d5e lan_ip_mode=0 lan_gateway=192.168.3.1 lan_network_address=192.168.3.10 lan_subnet_mask=255.255.255.0 primary_dns=192.168.3.1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wireless, 128-bit WEP, DHCP
+
+```
+discover
+conf 1
+set interface=0 set wireless_mode=0 wireless_region_id=14 wireless_SSID=MySSID wireless_wep_on=1 wireless_keylen=1 wireless_wep_key_0=112233445566778899aabbccdd
+ lan_ip_mode=1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wireless, WPA1, DHCP
+
+```
+discover
+conf 1
+set interface=0 wireless_mode=0 wireless_region_id=14 wireless_SSID=MySSID wireless_wpa_on=1 wireless_keylen=1 wireless_wpa_psk="Top Secret!" lan_ip_mode=1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Wireless, WPA2, TKIP+AES, DHCP
+
+```
+discover
+conf 1
+set interface=0 wireless_mode=0 wireless_region_id=14 wireless_SSID=MySSID wireless_wpa_on=1 wireless_wpa_mode=2 wireless_wpa_cipher=3 wireless_wpa_psk="Top Secret!" lan_ip_mode=1 squeezecenter_address=192.168.1.150
+save_data
+reset
+```
+
+### Bridged, WPA 1, TKIP+AES
+
+Setup:
+* Server (with Squeezecenter) <-wire-> Receiver <-wireless-> Wifi network (with router, and other computers)
+
+Additional setup parameters:
+ * lan-address of receiver: 192.168.1.136 (static)
+ * gateway (adsl router for instance): 192.168.1.1 
+ * Primary DNS (same as on adsl router): 23.23.23.1 
+ * Secondary DNS (same as on adsl router): 23.23.23.2 
+
+```
+discover
+conf 1
+set lan_ip_mode=0 lan_network_address=192.168.1.136 primary_dns=23.23.23.1 secondary_dns=23.23.23.2 server_address=192.168.1.150 squeezecenter_address=192.168.1.150 lan_gateway=192.168.1.1 wireless_SSID=mySSID wireless_mode=0 wireless_region_id=14 wireless_wpa_cipher=3 wireless_wpa_on=1 wireless_wpa_mode=1 wireless_wpa_psk="Top Secret!" wireless_channel=6 interface=0 bridging=1
+save_data
+reset
+```
