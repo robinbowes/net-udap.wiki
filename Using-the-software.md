@@ -20,6 +20,14 @@ The examples make the following assumptions:
 set server_address=0.0.0.1
 ```
 
+Note:
+Based on testing performed using several Squeezebox Receivers and the Squeezebox Controller, it appears best results are achieved by setting server_address, squeezecenter_address, and squeezecenter_name as follows:
+- server_address=0.0.0.0
+- squeezecenter_address=[IP address of your local Lyrion server] (eg: 192.168.1.200)
+- squeezecenter_name=[Your Lyrion Server name] (eg: MyLMSServer)
+
+This combination of parameters is how the Logitech Duet Controller configures the device.  Trying other combinations created scenarios where the Squeezebox Receivers would connect initially but would not always re-connect if there was a network or server interruption.
+
 ### Wired Network
 
 ```
